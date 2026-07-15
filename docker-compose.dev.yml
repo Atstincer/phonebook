@@ -1,0 +1,21 @@
+services:
+  app:
+    image: phonebook-frontend
+    build:
+      context: ./frontend
+      dockerfile: dev.Dockerfile
+    environment:
+      VITE_API_PROXY_TARGET: http://backend:3001
+    volumes:
+      - ./frontend:/usr/src/app
+    ports:
+      - 5173:5173
+    container_name: phonebook-frontend
+  backend:
+    image: phonebook-backend
+    build:
+      context: ./backend
+      dockerfile: dev.Dockerfile
+    volumes:
+      - ./backend:/usr/src/app
+    container_name: phonebook-backend

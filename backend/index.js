@@ -13,7 +13,7 @@ morgan.token('req-body', function (req) {
 
 app.use(morgan(':method :url :status :res[content-length] - :response-time ms :req-body'))
 
-app.use(express.static('./frontend/dist'))
+app.use(express.static('../frontend/dist'))
 
 const errorHandler = (error, request, response, next) => {
   console.error(error)

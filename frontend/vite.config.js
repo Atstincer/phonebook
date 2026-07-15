@@ -7,6 +7,7 @@ const apiProxyTarget = process.env.VITE_API_PROXY_TARGET || 'http://localhost:30
 export default defineConfig({
   plugins: [react()],
   server: {
+    allowedHosts: ['app', 'localhost'],
     proxy: {
       '/api': {
         target: apiProxyTarget,

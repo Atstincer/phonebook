@@ -4,3 +4,4 @@ dev.Dockerfile
 .git
 .gitignore
 .dockerignore
+.env

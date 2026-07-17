@@ -1,0 +1,26 @@
+services:
+  app:
+    image: phonebook-frontend
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    environment:
+      VITE_API_PROXY_TARGET: http://nginx:8080
+    container_name: phonebook-frontend
+  backend:
+    image: phonebook-backend
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    volumes:
+      - ./backend/.env:/usr/src/app/.env
+    container_name: phonebook-backend
+  nginx:
+    image: nginx:1.29
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    ports:
+      - 8080:80
+    container_name: reverse-proxy
+    depends_on:
+      - app
